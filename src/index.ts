@@ -93,6 +93,7 @@ type ResolvedCategoryNode = { kind: 'category'; nodes: CategoryTreeNode[] } | { 
 // ── Constants ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 const API_BASE_URL = 'https://api.db.nomics.world/v22';
+const CONNECTOR_ID = 'dpuse-connector-dbnomics'; // Names the connector to the proxy, which forwards only to the hosts this connector registered.
 const PROXY_URL = 'https://api.dpuse.app/proxy';
 const CACHE_MAX_ENTRIES = 200; // Bounds memory for long browsing sessions; oldest page evicted once exceeded.
 const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour.
@@ -108,6 +109,7 @@ const DEFAULT_RETRIEVE_CHUNK_SIZE = 10_000; // Matches dpuse-connector-dexie-js'
 export class Connector implements ExtendedConnectorInterface {
     private readonly connectorUtilities: ConnectorUtilities;
     private readonly toolConfigs;
+    private sessionAccessToken: string | undefined; // The signed-in user's, from the action under way. Every action of one user carries the same token.
     responseCache: Map<string, CacheEntry>;
 
     constructor(connectorUtilities: ConnectorUtilities, toolConfigs: ToolConfig[]) {
@@ -125,6 +127,7 @@ export class Connector implements ExtendedConnectorInterface {
     // the same style split used for listNodes/resolveCategoryTreeNode.
     async getInfo(options: GetInfoOptions): Promise<GetInfoResult> {
         const signal = resolveRequestSignal(options);
+        this.sessionAccessToken = options.sessionAccessToken;
 
         try {
             const pathSegments = options.path.split('/');
@@ -163,6 +166,7 @@ export class Connector implements ExtendedConnectorInterface {
     // returned in one response.
     async listNodes(options: ListNodesOptions): Promise<ListNodesResult> {
         const signal = resolveRequestSignal(options);
+        this.sessionAccessToken = options.sessionAccessToken;
 
         try {
             const folderPathSegments = options.folderPath.split('/');
@@ -227,6 +231,7 @@ export class Connector implements ExtendedConnectorInterface {
     // full series is fetched (small; a decades-long series is only a few KB) and truncated client-side.
     async previewObject(options: PreviewObjectOptions): Promise<PreviewObjectResult> {
         const signal = resolveRequestSignal(options);
+        this.sessionAccessToken = options.sessionAccessToken;
 
         try {
             const asAt = Date.now();
@@ -285,6 +290,7 @@ export class Connector implements ExtendedConnectorInterface {
     // what is already in memory, for a store that writes a chunk at a time.
     async *retrieveRecords(options: RetrieveRecordsOptions): AsyncGenerator<RetrieveRecordsChunk, RetrieveRecordsSummary, undefined> {
         const signal = resolveRequestSignal(options);
+        this.sessionAccessToken = options.sessionAccessToken;
 
         try {
             const { providerCode, datasetCode, seriesCode } = establishSeriesIdentifiers(options.path);
@@ -323,13 +329,13 @@ export class Connector implements ExtendedConnectorInterface {
             return cached.value as T;
         }
 
-        // TODO: No auth header sent — dpuse-api's /proxy route currently has no auth guard since connectors have no
-        // session token to send (see ConnectorUtilities in dpuse-shared). Add an Authorization header here once a
-        // token (or authenticated fetch) is threaded through to connectors, and re-add verifyAuthorisationToken on /proxy.
+        // The proxy forwards a guest's request only for a connector that is available to guests, so the user's session
+        // token is sent whenever there is one.
+        const sessionAccessToken = this.sessionAccessToken;
         const response = await fetch(PROXY_URL, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ method: 'GET', url }),
+            headers: { 'Content-Type': 'application/json', ...(sessionAccessToken != null && { Authorization: `Bearer ${sessionAccessToken}` }) },
+            body: JSON.stringify({ connectorId: CONNECTOR_ID, method: 'GET', url }),
             signal
         });
         if (!response.ok)

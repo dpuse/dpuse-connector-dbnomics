@@ -26,6 +26,21 @@ describe('Connector', () => {
             vi.unstubAllGlobals();
         });
 
+        it("sends the signed-in user's session token to the proxy, and no token for a guest", async () => {
+            const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(buildFetchResponse({ providers: { docs: [], limit: 100, offset: 0, num_found: 0 } })));
+            vi.stubGlobal('fetch', fetchMock);
+
+            await new Connector({} as never, []).listNodes({ folderPath: '' });
+            await new Connector({} as never, []).listNodes({ folderPath: '', sessionAccessToken: 'session-token' });
+
+            expect(fetchMock).toHaveBeenNthCalledWith(1, PROXY_URL, expect.objectContaining({ headers: { 'Content-Type': 'application/json' } }));
+            expect(fetchMock).toHaveBeenNthCalledWith(
+                2,
+                PROXY_URL,
+                expect.objectContaining({ headers: { 'Content-Type': 'application/json', Authorization: 'Bearer session-token' } })
+            );
+        });
+
         it('lists providers at the root path', async () => {
             const fetchMock = vi
                 .fn()
@@ -479,10 +494,11 @@ function buildFetchResponse(body: unknown, isOk = true): Response {
     return { ok: isOk, status: isOk ? 200 : 500, json: () => Promise.resolve(body) } as unknown as Response;
 }
 
-// The connector's fetches go through dpuse-api's /proxy route (POST {method, url}) rather than hitting DBnomics
-// directly, so assertions check the proxied call shape instead of a direct GET to the target URL.
+// The connector's fetches go through dpuse-api's /proxy route (POST {connectorId, method, url}) rather than hitting
+// DBnomics directly, so assertions check the proxied call shape instead of a direct GET to the target URL.
 function expectProxiedFetch(fetchMock: ReturnType<typeof vi.fn>, url: string): void {
-    expect(fetchMock).toHaveBeenCalledWith(PROXY_URL, expect.objectContaining({ method: 'POST', body: JSON.stringify({ method: 'GET', url }) }));
+    const body = JSON.stringify({ connectorId: 'dpuse-connector-dbnomics', method: 'GET', url });
+    expect(fetchMock).toHaveBeenCalledWith(PROXY_URL, expect.objectContaining({ method: 'POST', body }));
 }
 
 // Routes a proxied fetch to a fixture by the target URL it was asked to forward, so multi-call flows (e.g. fetch
