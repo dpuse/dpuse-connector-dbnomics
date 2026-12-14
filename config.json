@@ -26,7 +26,9 @@
     "isAvailableToGuests": true,
     "itemTypeId": "apiEndpoint",
     "lastUpdatedAt": null,
-    "proxyHosts": ["api.db.nomics.world"],
+    "proxyHosts": [
+        "api.db.nomics.world"
+    ],
     "status": null,
     "statusId": "alpha",
     "typeId": "connector",
@@ -35,5 +37,5 @@
     "vendorAccountURL": "https://db.nomics.world/login",
     "vendorDocumentationURL": "https://docs.db.nomics.world/",
     "vendorHomeURL": "https://db.nomics.world/",
-    "version": "1.0.129"
+    "version": "1.0.130"
 }
