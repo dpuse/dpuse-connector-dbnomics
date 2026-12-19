@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "0.14.0",
-    "generatedAt": "2026-12-14T17:25:25.617Z",
+    "generatedAt": "2026-12-19T16:08:44.878Z",
     "integration": "vite",
     "sources": false,
     "gzip": true,
@@ -21,8 +21,8 @@
       "name": "[unassigned]",
       "type": "other",
       "format": "other",
-      "uncompressed": 2130,
-      "gzip": 210,
+      "uncompressed": 2051,
+      "gzip": 204,
       "brotli": 0,
       "parent": "dist/dpuse-connector-dbnomics.es.js"
     },
@@ -30,8 +30,8 @@
       "kind": "asset",
       "name": "dist/dpuse-connector-dbnomics.es.js",
       "type": "script",
-      "uncompressed": 20045,
-      "gzip": 5632,
+      "uncompressed": 19773,
+      "gzip": 5604,
       "brotli": 0
     },
     {
@@ -39,15 +39,15 @@
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 77113
+      "uncompressed": 79754
     },
     {
       "kind": "chunk",
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 9560,
-      "gzip": 2762,
+      "uncompressed": 9369,
+      "gzip": 2738,
       "brotli": 0,
       "parent": "dist/dpuse-connector-dbnomics.es.js"
     },
@@ -63,8 +63,8 @@
       "name": "src/index.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 8355,
-      "gzip": 2660,
+      "uncompressed": 8353,
+      "gzip": 2663,
       "brotli": 0,
       "parent": "dist/dpuse-connector-dbnomics.es.js"
     }

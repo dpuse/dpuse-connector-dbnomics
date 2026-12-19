@@ -1,6 +1,6 @@
 {
     "name": "@dpuse/dpuse-connector-dbnomics",
-    "version": "1.0.130",
+    "version": "1.0.131",
     "private": false,
     "description": "Provides access to economic data hosted by DBnomics.",
     "license": "MIT",
@@ -46,7 +46,7 @@
     "allowScripts": {
         "fsevents@2.3.3": true,
         "esbuild@0.28.2": true,
-        "workerd@1.20261208.1": true
+        "workerd@1.20261216.1": true
     },
     "scripts": {
         "audit": "node -e \"import('@dpuse/dpuse-development').then(m => m.auditDependencies())\"",
@@ -60,11 +60,11 @@
         "test": "node -e \"import('@dpuse/dpuse-development').then(m => m.testProject())\""
     },
     "dependencies": {
-        "@dpuse/dpuse-shared": "^1.0.276"
+        "@dpuse/dpuse-shared": "^1.0.282"
     },
     "devDependencies": {
-        "@dpuse/dpuse-development": "^1.1.117",
-        "@dpuse/eslint-config-dpuse": "^1.1.111",
+        "@dpuse/dpuse-development": "^1.1.123",
+        "@dpuse/eslint-config-dpuse": "^1.1.112",
         "@types/node": "^26.6.12",
         "@types/trusted-types": "^2.0.7",
         "@vitest/coverage-v8": "^5.1.2",
@@ -72,9 +72,9 @@
         "prettier": "^3.10.3",
         "sonda": "^0.14.0",
         "typescript": "^6.0.3",
-        "vite": "^8.4.3",
+        "vite": "^8.4.4",
         "vite-plugin-dts": "^5.1.2",
         "vitest": "^5.1.2",
-        "wrangler": "^4.173.1"
+        "wrangler": "^4.176.0"
     }
 }

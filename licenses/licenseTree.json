@@ -1,10 +1,10 @@
 {
-  "version": "1.0.129",
+  "version": "1.0.130",
   "name": "@dpuse/dpuse-connector-dbnomics",
   "dependencies": {
     "@dpuse/dpuse-development": {
-      "version": "1.1.117",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-development/-/dpuse-development-1.1.117.tgz",
+      "version": "1.1.123",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-development/-/dpuse-development-1.1.123.tgz",
       "overridden": false,
       "dependencies": {
         "@cyclonedx/cyclonedx-npm": {
@@ -123,7 +123,7 @@
           }
         },
         "@dpuse/dpuse-shared": {
-          "version": "1.0.276"
+          "version": "1.0.282"
         },
         "npm-check-updates": {
           "version": "23.1.1",
@@ -199,13 +199,13 @@
       }
     },
     "@dpuse/dpuse-shared": {
-      "version": "1.0.276",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.276.tgz",
+      "version": "1.0.282",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.282.tgz",
       "overridden": false,
       "dependencies": {
         "file-type": {
-          "version": "22.3.0",
-          "resolved": "https://registry.npmjs.org/file-type/-/file-type-22.3.0.tgz",
+          "version": "22.4.0",
+          "resolved": "https://registry.npmjs.org/file-type/-/file-type-22.4.0.tgz",
           "overridden": false,
           "dependencies": {
             "@tokenizer/inflate": {
@@ -217,28 +217,28 @@
                   "version": "4.4.3"
                 },
                 "strtok3": {
-                  "version": "10.8.0"
+                  "version": "10.10.1"
                 },
                 "token-types": {
-                  "version": "6.2.0"
+                  "version": "6.2.1"
                 }
               }
             },
             "strtok3": {
-              "version": "10.8.0",
-              "resolved": "https://registry.npmjs.org/strtok3/-/strtok3-10.8.0.tgz",
+              "version": "10.10.1",
+              "resolved": "https://registry.npmjs.org/strtok3/-/strtok3-10.10.1.tgz",
               "overridden": false,
               "dependencies": {
                 "@tokenizer/token": {
-                  "version": "0.3.0",
-                  "resolved": "https://registry.npmjs.org/@tokenizer/token/-/token-0.3.0.tgz",
+                  "version": "1.0.0",
+                  "resolved": "https://registry.npmjs.org/@tokenizer/token/-/token-1.0.0.tgz",
                   "overridden": false
                 }
               }
             },
             "token-types": {
-              "version": "6.2.0",
-              "resolved": "https://registry.npmjs.org/token-types/-/token-types-6.2.0.tgz",
+              "version": "6.2.1",
+              "resolved": "https://registry.npmjs.org/token-types/-/token-types-6.2.1.tgz",
               "overridden": false,
               "dependencies": {
                 "@borewit/text-codec": {
@@ -247,7 +247,7 @@
                   "overridden": false
                 },
                 "@tokenizer/token": {
-                  "version": "0.3.0"
+                  "version": "1.0.0"
                 },
                 "ieee754": {
                   "version": "1.2.1",
@@ -269,8 +269,8 @@
       }
     },
     "@dpuse/eslint-config-dpuse": {
-      "version": "1.1.111",
-      "resolved": "https://registry.npmjs.org/@dpuse/eslint-config-dpuse/-/eslint-config-dpuse-1.1.111.tgz",
+      "version": "1.1.112",
+      "resolved": "https://registry.npmjs.org/@dpuse/eslint-config-dpuse/-/eslint-config-dpuse-1.1.112.tgz",
       "overridden": false,
       "dependencies": {
         "@eslint-community/eslint-plugin-eslint-comments": {
@@ -339,7 +339,7 @@
               }
             },
             "eslint-plugin-import-x": {
-              "version": "4.20.1"
+              "version": "4.20.4"
             },
             "eslint-plugin-import": {},
             "eslint": {
@@ -415,8 +415,8 @@
           }
         },
         "eslint-plugin-import-x": {
-          "version": "4.20.1",
-          "resolved": "https://registry.npmjs.org/eslint-plugin-import-x/-/eslint-plugin-import-x-4.20.1.tgz",
+          "version": "4.20.4",
+          "resolved": "https://registry.npmjs.org/eslint-plugin-import-x/-/eslint-plugin-import-x-4.20.4.tgz",
           "overridden": false,
           "dependencies": {
             "@typescript-eslint/parser": {
@@ -703,21 +703,21 @@
           }
         },
         "eslint-plugin-unicorn": {
-          "version": "80.0.0",
-          "resolved": "https://registry.npmjs.org/eslint-plugin-unicorn/-/eslint-plugin-unicorn-80.0.0.tgz",
+          "version": "81.0.2",
+          "resolved": "https://registry.npmjs.org/eslint-plugin-unicorn/-/eslint-plugin-unicorn-81.0.2.tgz",
           "overridden": false,
           "dependencies": {
             "@eslint-community/eslint-utils": {
               "version": "4.10.1"
             },
             "@eslint/css-tree": {
-              "version": "4.1.3",
-              "resolved": "https://registry.npmjs.org/@eslint/css-tree/-/css-tree-4.1.3.tgz",
+              "version": "4.1.5",
+              "resolved": "https://registry.npmjs.org/@eslint/css-tree/-/css-tree-4.1.5.tgz",
               "overridden": false,
               "dependencies": {
                 "mdn-data": {
-                  "version": "2.37.2",
-                  "resolved": "https://registry.npmjs.org/mdn-data/-/mdn-data-2.37.2.tgz",
+                  "version": "2.38.1",
+                  "resolved": "https://registry.npmjs.org/mdn-data/-/mdn-data-2.38.1.tgz",
                   "overridden": false
                 },
                 "source-map-js": {
@@ -731,23 +731,23 @@
               "overridden": false,
               "dependencies": {
                 "baseline-browser-mapping": {
-                  "version": "2.11.38",
-                  "resolved": "https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.11.38.tgz",
+                  "version": "2.11.45",
+                  "resolved": "https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.11.45.tgz",
                   "overridden": false
                 },
                 "caniuse-lite": {
-                  "version": "1.0.30001826",
-                  "resolved": "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001826.tgz",
+                  "version": "1.0.30001835",
+                  "resolved": "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001835.tgz",
                   "overridden": false
                 },
                 "electron-to-chromium": {
-                  "version": "1.5.490",
-                  "resolved": "https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.490.tgz",
+                  "version": "1.5.513",
+                  "resolved": "https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.513.tgz",
                   "overridden": false
                 },
                 "node-releases": {
-                  "version": "2.0.65",
-                  "resolved": "https://registry.npmjs.org/node-releases/-/node-releases-2.0.65.tgz",
+                  "version": "2.0.70",
+                  "resolved": "https://registry.npmjs.org/node-releases/-/node-releases-2.0.70.tgz",
                   "overridden": false
                 },
                 "update-browserslist-db": {
@@ -775,14 +775,19 @@
               "resolved": "https://registry.npmjs.org/change-case/-/change-case-5.4.4.tgz",
               "overridden": false
             },
+            "character-entities-html4": {
+              "version": "2.1.0",
+              "resolved": "https://registry.npmjs.org/character-entities-html4/-/character-entities-html4-2.1.0.tgz",
+              "overridden": false
+            },
             "ci-info": {
               "version": "4.5.0",
               "resolved": "https://registry.npmjs.org/ci-info/-/ci-info-4.5.0.tgz",
               "overridden": false
             },
             "core-js-compat": {
-              "version": "3.51.0",
-              "resolved": "https://registry.npmjs.org/core-js-compat/-/core-js-compat-3.51.0.tgz",
+              "version": "3.52.0",
+              "resolved": "https://registry.npmjs.org/core-js-compat/-/core-js-compat-3.52.0.tgz",
               "overridden": false,
               "dependencies": {
                 "browserslist": {
@@ -837,6 +842,9 @@
                   "overridden": false
                 }
               }
+            },
+            "minimatch": {
+              "version": "11.0.13"
             },
             "parse5": {
               "version": "8.1.1",
@@ -1979,7 +1987,7 @@
               }
             },
             "rolldown": {
-              "version": "1.4.0"
+              "version": "1.5.1"
             },
             "rollup": {},
             "typescript": {
@@ -2007,19 +2015,19 @@
               }
             },
             "vite": {
-              "version": "8.4.3"
+              "version": "8.4.4"
             },
             "webpack": {}
           }
         },
         "vite": {
-          "version": "8.4.3"
+          "version": "8.4.4"
         }
       }
     },
     "vite": {
-      "version": "8.4.3",
-      "resolved": "https://registry.npmjs.org/vite/-/vite-8.4.3.tgz",
+      "version": "8.4.4",
+      "resolved": "https://registry.npmjs.org/vite/-/vite-8.4.4.tgz",
       "overridden": false,
       "dependencies": {
         "@types/node": {
@@ -2124,20 +2132,20 @@
           }
         },
         "rolldown": {
-          "version": "1.4.0",
-          "resolved": "https://registry.npmjs.org/rolldown/-/rolldown-1.4.0.tgz",
+          "version": "1.5.1",
+          "resolved": "https://registry.npmjs.org/rolldown/-/rolldown-1.5.1.tgz",
           "overridden": false,
           "dependencies": {
             "@oxc-project/types": {
-              "version": "0.161.0",
-              "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.161.0.tgz",
+              "version": "0.163.0",
+              "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.163.0.tgz",
               "overridden": false
             },
             "@rolldown/binding-android-arm-eabi": {},
             "@rolldown/binding-android-arm64": {},
             "@rolldown/binding-darwin-arm64": {
-              "version": "1.4.0",
-              "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.4.0.tgz",
+              "version": "1.5.1",
+              "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.5.1.tgz",
               "overridden": false
             },
             "@rolldown/binding-darwin-x64": {},
@@ -2255,7 +2263,7 @@
             },
             "msw": {},
             "vite": {
-              "version": "8.4.3"
+              "version": "8.4.4"
             }
           }
         },
@@ -2312,7 +2320,7 @@
           "version": "0.2.17"
         },
         "vite": {
-          "version": "8.4.3"
+          "version": "8.4.4"
         },
         "why-is-node-running": {
           "version": "3.2.1",
@@ -2322,8 +2330,8 @@
       }
     },
     "wrangler": {
-      "version": "4.173.1",
-      "resolved": "https://registry.npmjs.org/wrangler/-/wrangler-4.173.1.tgz",
+      "version": "4.176.0",
+      "resolved": "https://registry.npmjs.org/wrangler/-/wrangler-4.176.0.tgz",
       "overridden": false,
       "dependencies": {
         "@cloudflare/kv-asset-handler": {
@@ -2340,18 +2348,18 @@
               "version": "2.0.0-rc.24"
             },
             "workerd": {
-              "version": "1.20261208.1"
+              "version": "1.20261216.1"
             }
           }
         },
         "@cloudflare/workers-types": {
-          "version": "5.20261208.1",
-          "resolved": "https://registry.npmjs.org/@cloudflare/workers-types/-/workers-types-5.20261208.1.tgz",
+          "version": "5.20261216.1",
+          "resolved": "https://registry.npmjs.org/@cloudflare/workers-types/-/workers-types-5.20261216.1.tgz",
           "overridden": false
         },
         "@cloudflare/workers-utils": {
-          "version": "0.64.0",
-          "resolved": "https://registry.npmjs.org/@cloudflare/workers-utils/-/workers-utils-0.64.0.tgz",
+          "version": "0.67.0",
+          "resolved": "https://registry.npmjs.org/@cloudflare/workers-utils/-/workers-utils-0.67.0.tgz",
           "overridden": false,
           "dependencies": {
             "@cspotcode/source-map-support": {
@@ -2682,12 +2690,12 @@
           "version": "2.3.3"
         },
         "miniflare": {
-          "version": "5.20261208.1",
-          "resolved": "https://registry.npmjs.org/miniflare/-/miniflare-5.20261208.1.tgz",
+          "version": "5.20261216.0",
+          "resolved": "https://registry.npmjs.org/miniflare/-/miniflare-5.20261216.0.tgz",
           "overridden": false,
           "dependencies": {
             "@cloudflare/workers-types": {
-              "version": "5.20261208.1"
+              "version": "5.20261216.1"
             },
             "@cspotcode/source-map-support": {
               "version": "0.8.1"
@@ -2763,7 +2771,7 @@
               "version": "8.13.1"
             },
             "workerd": {
-              "version": "1.20261208.1"
+              "version": "1.20261216.1"
             },
             "ws": {
               "version": "8.23.1",
@@ -2870,14 +2878,14 @@
           }
         },
         "workerd": {
-          "version": "1.20261208.1",
-          "resolved": "https://registry.npmjs.org/workerd/-/workerd-1.20261208.1.tgz",
+          "version": "1.20261216.1",
+          "resolved": "https://registry.npmjs.org/workerd/-/workerd-1.20261216.1.tgz",
           "overridden": false,
           "dependencies": {
             "@cloudflare/workerd-darwin-64": {},
             "@cloudflare/workerd-darwin-arm64": {
-              "version": "1.20261208.1",
-              "resolved": "https://registry.npmjs.org/@cloudflare/workerd-darwin-arm64/-/workerd-darwin-arm64-1.20261208.1.tgz",
+              "version": "1.20261216.1",
+              "resolved": "https://registry.npmjs.org/@cloudflare/workerd-darwin-arm64/-/workerd-darwin-arm64-1.20261216.1.tgz",
               "overridden": false
             },
             "@cloudflare/workerd-linux-64": {},
