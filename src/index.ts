@@ -15,7 +15,7 @@ import type {
     RetrieveRecordsSummary,
     ToolConfig
 } from '@dpuse/dpuse-shared';
-import { ConnectorError, normalizeToError, resolveRequestSignal } from '@dpuse/dpuse-shared';
+import { ConnectorError, loadReaderShared, normalizeToError, resolveRequestSignal } from '@dpuse/dpuse-shared';
 
 // ── Types ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -107,13 +107,11 @@ const DEFAULT_RETRIEVE_CHUNK_SIZE = 10_000; // Matches dpuse-connector-dexie-js'
 // ── Connectors ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
 export class Connector implements ExtendedConnectorInterface {
-    private readonly connectorUtilities: ConnectorUtilities;
     private readonly toolConfigs;
     private sessionAccessToken: string | undefined; // The signed-in user's, from the action under way. Every action of one user carries the same token.
     responseCache: Map<string, CacheEntry>;
 
-    constructor(connectorUtilities: ConnectorUtilities, toolConfigs: ToolConfig[]) {
-        this.connectorUtilities = connectorUtilities;
+    constructor(_connectorUtilities: ConnectorUtilities, toolConfigs: ToolConfig[]) {
         this.responseCache = new Map();
         this.toolConfigs = toolConfigs;
     }
@@ -249,7 +247,8 @@ export class Connector implements ExtendedConnectorInterface {
                 .map((period, index) => [period, series.value[index] == null ? null : String(series.value[index])]);
             const parsedRecords = [headerRecord, ...dataRecords];
             const isComplete = series.period.length <= PREVIEW_ROW_LIMIT;
-            const inferenceSummary = this.connectorUtilities.inferDataTypes(parsedRecords, undefined, undefined, isComplete);
+            const { inferDataTypes } = await loadReaderShared(this.toolConfigs);
+            const inferenceSummary = inferDataTypes(parsedRecords, undefined, undefined, isComplete);
 
             return {
                 contentAuditConfig: {

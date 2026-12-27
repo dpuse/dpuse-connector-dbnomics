@@ -3,6 +3,16 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ConnectorUtilities, PreviewObjectOptions, PreviewObjectResult } from '@dpuse/dpuse-shared';
 import type { RetrieveRecordsChunk, RetrieveRecordsOptions, RetrieveRecordsSummary } from '@dpuse/dpuse-shared';
 
+// ── Mocks ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+// The shared reader library is loaded from its URL in the app. Type inference has its own tests there, so here it only
+// records what the connector hands it.
+const readerShared = vi.hoisted(() => ({ inferDataTypes: vi.fn(() => ({ columnConfigs: [], hasHeaders: true })) }));
+vi.mock('@dpuse/dpuse-shared', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    loadReaderShared: vi.fn(() => Promise.resolve(readerShared))
+}));
+
 // ── Constants ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 const PROXY_URL = 'https://api.dpuse.app/proxy';
@@ -279,8 +289,9 @@ describe('Connector', () => {
         });
 
         it('tells type inference whether the preview holds the whole series, and says the same in the audit', async () => {
-            const inferDataTypes = vi.fn(() => ({ columnConfigs: [], hasHeaders: true }));
-            const connector = new Connector({ ...buildConnectorUtilities(), inferDataTypes }, []);
+            const { inferDataTypes } = readerShared;
+            inferDataTypes.mockClear();
+            const connector = new Connector(buildConnectorUtilities(), []);
             const previewSeries = async (observationCount: number): Promise<PreviewObjectResult> => {
                 const period = Array.from({ length: observationCount }, (_, index) => String(2000 + index));
                 const value = Array.from({ length: observationCount }, (_, index) => index);
@@ -326,7 +337,7 @@ describe('Connector', () => {
             const { chunks, summary } = await collectRetrieveRecords(connector, buildRetrieveRecordsOptions({ path: '/IMF/AFRREO/A.NGDP' }));
 
             expectProxiedFetch(fetchMock, 'https://api.db.nomics.world/v22/series/IMF/AFRREO/A.NGDP?observations=1');
-            const records = chunks.flatMap((chunk) => chunk.records);
+            const records = chunks.flatMap((chunk) => (chunk.typeId === 'parsingRecordArray' ? chunk.records : []));
             expect(chunks.every((chunk) => chunk.typeId === 'parsingRecordArray')).toBe(true);
             expect(records).toHaveLength(61); // Every observation, unlike the preview's 50.
             expect(records[0]).toEqual(['period', 'value']);
@@ -346,7 +357,7 @@ describe('Connector', () => {
             const connector = new Connector(buildConnectorUtilities(), []);
             const { chunks } = await collectRetrieveRecords(connector, buildRetrieveRecordsOptions({ chunkSize: 2, path: '/IMF/AFRREO/A.NGDP' }));
 
-            expect(chunks.map((chunk) => chunk.records.length)).toEqual([2, 2, 1]);
+            expect(chunks.map((chunk) => (chunk.typeId === 'parsingRecordArray' ? chunk.records.length : 0))).toEqual([2, 2, 1]);
         });
 
         it('stops when its signal is aborted', async () => {
@@ -511,14 +522,8 @@ function buildRoutedFetchMock(routes: Record<string, unknown>): ReturnType<typeo
     });
 }
 
-// Minimal ConnectorUtilities stub — previewObject calls inferDataTypes; the other methods aren't exercised here.
 function buildConnectorUtilities(): ConnectorUtilities {
-    return {
-        constructColumnAuditor: () => ({}) as never,
-        hasReadableStreamTransferSupport: () => false,
-        inferDataTypes: (_parsedRecords) => ({ columnConfigs: [], hasHeaders: true, typedRecords: [] as never[] }),
-        isLogged: false
-    };
+    return { hasReadableStreamTransferSupport: () => false, isLogged: false };
 }
 
 function buildRetrieveRecordsOptions(overrides: Partial<RetrieveRecordsOptions> & Pick<RetrieveRecordsOptions, 'path'>): RetrieveRecordsOptions {
